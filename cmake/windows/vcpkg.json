@@ -1,0 +1,30 @@
+{
+  "name": "aqr-windows-dependencies",
+  "builtin-baseline": "fe8e78fac7df2793f9848ed0d27aa59d9c035998",
+  "dependencies": [
+    "vulkan-headers",
+    "catch2",
+    {
+      "name": "freetype",
+      "default-features": false
+    },
+    {
+      "name": "harfbuzz",
+      "default-features": false,
+      "features": [
+        "freetype"
+      ]
+    },
+    "libunibreak",
+    "libpng",
+    {
+      "name": "libjpeg-turbo",
+      "default-features": false
+    },
+    {
+      "name": "libwebp",
+      "default-features": false
+    },
+    "giflib"
+  ]
+}

@@ -1,0 +1,106 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the AquariTK localization example package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: examples/localization.cpp:143
+#, c++-format
+msgid "{0} item"
+msgid_plural "{0} items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: examples/localization.cpp:142
+#, c++-format
+msgid "{0}, {1} in total, delivered on {2} at {3}."
+msgstr ""
+
+#: examples/localization.cpp:160
+#, c++-format
+msgid "Quantity"
+msgstr ""
+
+#: examples/localization.cpp:161
+#, c++-format
+msgid "Unit price"
+msgstr ""
+
+#: examples/localization.cpp:162 examples/localization.cpp:217
+#, c++-format
+msgid "Language"
+msgstr ""
+
+#: examples/localization.cpp:174 examples/localization.cpp:209
+#, c++-format
+msgid "Add one"
+msgstr ""
+
+#: examples/localization.cpp:175 examples/localization.cpp:210
+#, c++-format
+msgid "Clear"
+msgstr ""
+
+#: examples/localization.cpp:190 examples/localization.cpp:213
+#, c++-format
+msgid "Express"
+msgstr ""
+
+#: examples/localization.cpp:190 examples/localization.cpp:212
+#, c++-format
+msgctxt "shipping speed"
+msgid "Standard"
+msgstr ""
+
+#: examples/localization.cpp:193
+#, c++-format
+msgid "Shipping speed"
+msgstr ""
+
+#: examples/localization.cpp:195 examples/localization.cpp:214
+#, c++-format
+msgid "Gift wrap"
+msgstr ""
+
+#: examples/localization.cpp:196
+#, c++-format
+msgid "Gift-wrap color"
+msgstr ""
+
+#: examples/localization.cpp:198
+#, c++-format
+msgid "Delivery"
+msgstr ""
+
+#: examples/localization.cpp:200
+#, c++-format
+msgid "Delivery date"
+msgstr ""
+
+#: examples/localization.cpp:201
+#, c++-format
+msgid "Delivery time"
+msgstr ""
+
+#: examples/localization.cpp:208 examples/localization.cpp:245
+#, c++-format
+msgid "Order"
+msgstr ""
+
+#: examples/localization.cpp:244
+#, c++-format
+msgid ""
+"Every text below follows the chosen language, and the fields follow its "
+"conventions for dates, times and numbers."
+msgstr ""
+
+#: examples/localization.cpp:253
+#, c++-format
+msgid "Localization"
+msgstr ""

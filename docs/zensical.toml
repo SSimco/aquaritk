@@ -1,0 +1,146 @@
+[project]
+site_name = "AquariTK"
+site_description = "A retained-mode GUI library for C++23."
+docs_dir = "pages"
+site_dir = "site"
+@AQR_REPOSITORY_SETTINGS@
+nav = [
+  "index.md",
+  { "Tutorial" = [
+    "tutorial/index.md",
+    "tutorial/01-first-window.md",
+    "tutorial/02-state.md",
+    "tutorial/03-input-and-layout.md",
+    "tutorial/04-a-list.md",
+    "tutorial/05-polish.md",
+  ] },
+  { "How-to guides" = [
+    "how-to/index.md",
+    { "Setting up" = [
+      "how-to/use-in-cmake-project.md",
+      "how-to/translate-your-app.md",
+      "how-to/customize-the-theme.md",
+      "how-to/format-numbers-and-dates.md",
+      "how-to/save-settings-and-data.md",
+    ] },
+    { "App structure" = [
+      "how-to/add-menus-and-shortcuts.md",
+      "how-to/open-windows-and-dialogs.md",
+      "how-to/build-a-form.md",
+      "how-to/show-tooltips-and-popups.md",
+      "how-to/divide-a-window-into-panes.md",
+      "how-to/control-window-size-and-sessions.md",
+    ] },
+    { "Data and navigation" = [
+      "how-to/show-large-lists.md",
+      "how-to/show-tables-and-grids.md",
+      "how-to/organize-pages-with-tabs-and-docks.md",
+      "how-to/navigate-between-pages.md",
+    ] },
+    { "Content" = [
+      "how-to/show-images-and-icons.md",
+      "how-to/style-and-edit-text.md",
+      "how-to/animate-changes.md",
+      "how-to/handle-touch-and-gestures.md",
+      "how-to/show-frames-from-a-decoder.md",
+    ] },
+    { "Background work" = [
+      "how-to/run-background-work.md",
+    ] },
+    { "Custom widgets" = [
+      "how-to/draw-custom-graphics.md",
+      "how-to/write-a-custom-widget.md",
+    ] },
+    { "Desktop integration" = [
+      "how-to/add-a-tray-icon-and-notifications.md",
+      "how-to/use-the-clipboard.md",
+      "how-to/create-layer-shell-surfaces.md",
+      "how-to/embed-native-rendering.md",
+      "how-to/support-drag-and-drop.md",
+      "how-to/customize-the-title-bar.md",
+      "how-to/adapt-to-the-window-size.md",
+      "how-to/follow-desktop-settings.md",
+      "how-to/show-web-content.md",
+    ] },
+    { "Debugging and testing" = [
+      "how-to/inspect-a-running-app.md",
+      "how-to/test-your-ui.md",
+    ] },
+  ] },
+  { "Explanation" = [
+    "explanation/index.md",
+    "explanation/reactive-model.md",
+    "explanation/layout-model.md",
+    "explanation/input-and-focus.md",
+    "explanation/styles-and-themes.md",
+    "explanation/animation.md",
+    "explanation/threads.md",
+    "explanation/accessibility.md",
+    "explanation/module-structure.md",
+    "explanation/rendering-and-platforms.md",
+  ] },
+  { "Reference" = [
+    "reference/index.md",
+    "reference/build-options.md",
+    { "API" = @AQR_API_NAVIGATION@ },
+  ] },
+]
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.snippets.base_path = ["@AQR_SOURCE_DIR@"]
+pymdownx.snippets.check_paths = true
+pymdownx.snippets.dedent_subsections = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
+
+[project.theme]
+language = "en"
+custom_dir = "overrides"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"

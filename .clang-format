@@ -1,0 +1,37 @@
+Language: Cpp
+Standard: Latest
+
+IndentWidth: 4
+ContinuationIndentWidth: 4
+ConstructorInitializerIndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 0
+
+BreakBeforeBraces: Attach
+NamespaceIndentation: None
+IndentExportBlock: false
+AccessModifierOffset: -4
+IndentCaseLabels: false
+
+PointerAlignment: Left
+ReferenceAlignment: Pointer
+DerivePointerAlignment: false
+SpaceBeforeParens: ControlStatements
+SpaceBeforeCpp11BracedList: false
+
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: Never
+InsertBraces: true
+AllowShortLambdasOnASingleLine: All
+AllowShortLoopsOnASingleLine: false
+BreakTemplateDeclarations: Yes
+AlignAfterOpenBracket: BlockIndent
+
+IncludeBlocks: Preserve
+SortIncludes:
+  Enabled: true
+SortUsingDeclarations: Never
+FixNamespaceComments: false
+ReflowComments: Never
+MaxEmptyLinesToKeep: 1

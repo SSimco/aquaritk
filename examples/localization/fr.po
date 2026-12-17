@@ -1,0 +1,65 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Add one"
+msgstr "Ajouter un"
+
+msgid "Clear"
+msgstr "Vider"
+
+msgid "Delivery"
+msgstr "Livraison"
+
+msgid "Delivery date"
+msgstr "Date de livraison"
+
+msgid "Delivery time"
+msgstr "Heure de livraison"
+
+msgid "Every text below follows the chosen language, and the fields follow its conventions for dates, times and numbers."
+msgstr "Chaque texte ci-dessous suit la langue choisie, et les champs suivent ses conventions pour les dates, les heures et les nombres."
+
+msgid "Express"
+msgstr "Express"
+
+msgid "Gift wrap"
+msgstr "Papier cadeau"
+
+msgid "Gift-wrap color"
+msgstr "Couleur du papier cadeau"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Localization"
+msgstr "Localisation"
+
+msgid "Order"
+msgstr "Commande"
+
+msgid "Quantity"
+msgstr "Quantité"
+
+msgid "Shipping speed"
+msgstr "Mode de livraison"
+
+msgid "Unit price"
+msgstr "Prix unitaire"
+
+#, c++-format
+msgid "{0}, {1} in total, delivered on {2} at {3}."
+msgstr "{0}, {1} au total, livré le {2} à {3}."
+
+msgctxt "shipping speed"
+msgid "Standard"
+msgstr "Normale"
+
+#, c++-format
+msgid "{0} item"
+msgid_plural "{0} items"
+msgstr[0] "{0} article"
+msgstr[1] "{0} articles"

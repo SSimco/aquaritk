@@ -1,0 +1,13 @@
+aqr_add_module(web_servo
+    INTERFACES
+        servo.cppm
+    PRIVATE_INTERFACES
+        bridge.cppm
+    SOURCES
+        engine.cpp
+    PUBLIC
+        aqr::widgets
+    PRIVATE
+        aqr::platform
+        aqr_deps::servo
+)

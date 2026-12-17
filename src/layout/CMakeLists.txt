@@ -1,0 +1,11 @@
+aqr_add_module(layout
+    INTERFACES
+        layout.cppm
+        box.cppm
+        flex.cppm
+        grid.cppm
+        place.cppm
+    PUBLIC
+        aqr::core
+        aqr::text
+)

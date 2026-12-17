@@ -1,0 +1,9 @@
+Checks: >-
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  cppcoreguidelines-*,
+  -cppcoreguidelines-avoid-magic-numbers,
+  performance-*
+HeaderFilterRegex: '(^|/)(src|tests|examples)/'
+FormatStyle: file

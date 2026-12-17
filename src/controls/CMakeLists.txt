@@ -1,0 +1,35 @@
+aqr_add_module(controls
+    INTERFACES
+        controls.cppm
+        button.cppm
+        checkbox.cppm
+        color_picker.cppm
+        control_metrics.cppm
+        date_picker.cppm
+        dock.cppm
+        field.cppm
+        grid_view.cppm
+        group_box.cppm
+        link_menu.cppm
+        menu.cppm
+        number_input.cppm
+        pane.cppm
+        password_input.cppm
+        progress.cppm
+        radio.cppm
+        rich_text_area.cppm
+        select.cppm
+        separator.cppm
+        slider.cppm
+        splitter.cppm
+        table.cppm
+        tabs.cppm
+        text_area.cppm
+        text_input.cppm
+        time_picker.cppm
+        toggle_switch.cppm
+        tray.cppm
+        web_view.cppm
+    PUBLIC
+        aqr::widgets
+)

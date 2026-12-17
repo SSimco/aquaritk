@@ -1,0 +1,17 @@
+aqr_add_module(gui
+    INTERFACES
+        gui.cppm
+        window_services.cppm
+        application.cppm
+        shortcut.cppm
+        preferences.cppm
+        clipboard.cppm
+        file_dialog.cppm
+        notification.cppm
+    PUBLIC
+        aqr::core
+        aqr::i18n
+        aqr::platform
+        aqr::image
+        aqr::gfx
+)

@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "close_tab"
+msgid "Close"
+msgstr "Schließen"
+
+msgctxt "color_alpha"
+msgid "Alpha"
+msgstr "Alpha"
+
+msgctxt "color_blue"
+msgid "Blue"
+msgstr "Blau"
+
+msgctxt "color_brightness"
+msgid "Brightness"
+msgstr "Helligkeit"
+
+msgctxt "color_green"
+msgid "Green"
+msgstr "Grün"
+
+msgctxt "color_hex"
+msgid "Hex color"
+msgstr "Hex-Farbe"
+
+msgctxt "color_hue"
+msgid "Hue"
+msgstr "Farbton"
+
+msgctxt "color_opacity"
+msgid "Opacity"
+msgstr "Deckkraft"
+
+msgctxt "color_palette"
+msgid "Color palette"
+msgstr "Farbpalette"
+
+msgctxt "color_red"
+msgid "Red"
+msgstr "Rot"
+
+msgctxt "color_saturation"
+msgid "Saturation"
+msgstr "Sättigung"
+
+msgctxt "dock_float"
+msgid "Float panel"
+msgstr "Panel lösen"
+
+msgctxt "dock_redock"
+msgid "Dock panel"
+msgstr "Panel andocken"
+
+msgctxt "edit_copy"
+msgid "Copy"
+msgstr "Kopieren"
+
+msgctxt "edit_cut"
+msgid "Cut"
+msgstr "Ausschneiden"
+
+msgctxt "edit_paste"
+msgid "Paste"
+msgstr "Einfügen"
+
+msgctxt "next_month"
+msgid "Next month"
+msgstr "Nächster Monat"
+
+msgctxt "pick_color_button"
+msgid "Pick"
+msgstr "Wählen"
+
+msgctxt "pick_color_description"
+msgid "Pick a color from the screen"
+msgstr "Eine Farbe vom Bildschirm wählen"
+
+msgctxt "previous_month"
+msgid "Previous month"
+msgstr "Vorheriger Monat"
+
+msgctxt "shortcut.alt"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "shortcut.backspace"
+msgid "Backspace"
+msgstr "Rücktaste"
+
+msgctxt "shortcut.caps_lock"
+msgid "Caps Lock"
+msgstr "Feststelltaste"
+
+msgctxt "shortcut.control"
+msgid "Ctrl"
+msgstr "Strg"
+
+msgctxt "shortcut.del"
+msgid "Delete"
+msgstr "Entf"
+
+msgctxt "shortcut.down"
+msgid "Down"
+msgstr "Runter"
+
+msgctxt "shortcut.end"
+msgid "End"
+msgstr "Ende"
+
+msgctxt "shortcut.enter"
+msgid "Enter"
+msgstr "Eingabe"
+
+msgctxt "shortcut.escape"
+msgid "Escape"
+msgstr "Esc"
+
+msgctxt "shortcut.home"
+msgid "Home"
+msgstr "Pos1"
+
+msgctxt "shortcut.insert"
+msgid "Insert"
+msgstr "Einfg"
+
+msgctxt "shortcut.left"
+msgid "Left"
+msgstr "Links"
+
+msgctxt "shortcut.menu"
+msgid "Menu"
+msgstr "Menü"
+
+msgctxt "shortcut.num_lock"
+msgid "Num Lock"
+msgstr "Num"
+
+msgctxt "shortcut.page_down"
+msgid "Page Down"
+msgstr "Bild ab"
+
+msgctxt "shortcut.page_up"
+msgid "Page Up"
+msgstr "Bild auf"
+
+msgctxt "shortcut.pause"
+msgid "Pause"
+msgstr "Pause"
+
+msgctxt "shortcut.print_screen"
+msgid "Print Screen"
+msgstr "Druck"
+
+msgctxt "shortcut.right"
+msgid "Right"
+msgstr "Rechts"
+
+msgctxt "shortcut.scroll_lock"
+msgid "Scroll Lock"
+msgstr "Rollen"
+
+msgctxt "shortcut.shift"
+msgid "Shift"
+msgstr "Umschalt"
+
+msgctxt "shortcut.space"
+msgid "Space"
+msgstr "Leertaste"
+
+msgctxt "shortcut.super"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "shortcut.tab"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "shortcut.up"
+msgid "Up"
+msgstr "Hoch"
+
+msgctxt "time_hours"
+msgid "Hours"
+msgstr "Stunden"
+
+msgctxt "time_minutes"
+msgid "Minutes"
+msgstr "Minuten"
+
+msgctxt "time_period"
+msgid "AM or PM"
+msgstr "AM oder PM"
+
+msgctxt "window_close"
+msgid "Close"
+msgstr "Schließen"
+
+msgctxt "window_maximize"
+msgid "Maximize"
+msgstr "Maximieren"
+
+msgctxt "window_minimize"
+msgid "Minimize"
+msgstr "Minimieren"
+
+msgctxt "window_restore"
+msgid "Restore"
+msgstr "Wiederherstellen"

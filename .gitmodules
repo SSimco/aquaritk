@@ -1,0 +1,9 @@
+[submodule "third_party/VulkanMemoryAllocator-Hpp"]
+	path = third_party/VulkanMemoryAllocator-Hpp
+	url = https://github.com/YaaZ/VulkanMemoryAllocator-Hpp.git
+[submodule "third_party/SheenBidi"]
+	path = third_party/SheenBidi
+	url = https://github.com/Tehreer/SheenBidi.git
+[submodule "third_party/nanosvg"]
+	path = third_party/nanosvg
+	url = https://github.com/fltk/nanosvg.git

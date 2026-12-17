@@ -1,0 +1,24 @@
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
+set(CMAKE_C_COMPILER_TARGET x86_64-w64-windows-gnu)
+set(CMAKE_CXX_COMPILER_TARGET x86_64-w64-windows-gnu)
+find_program(CMAKE_C_COMPILER clang REQUIRED)
+find_program(CMAKE_CXX_COMPILER clang++ REQUIRED)
+find_program(CMAKE_RC_COMPILER x86_64-w64-mingw32-windres REQUIRED)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+if(NOT CMAKE_CXX_STDLIB_MODULES_JSON)
+    execute_process(
+        COMMAND "${CMAKE_CXX_COMPILER}" "--target=${CMAKE_CXX_COMPILER_TARGET}"
+            -print-file-name=libstdc++.modules.json
+        OUTPUT_VARIABLE CMAKE_CXX_STDLIB_MODULES_JSON
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        COMMAND_ERROR_IS_FATAL ANY)
+    if(NOT EXISTS "${CMAKE_CXX_STDLIB_MODULES_JSON}")
+        message(FATAL_ERROR "Clang could not find the MinGW libstdc++ module metadata. Install MinGW-w64 GCC 16 or newer, or set CMAKE_CXX_STDLIB_MODULES_JSON.")
+    endif()
+endif()

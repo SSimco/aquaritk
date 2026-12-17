@@ -1,0 +1,22 @@
+if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR NOT CMAKE_CXX_STDLIB_MODULES_JSON)
+    return()
+endif()
+
+# CMake creates the standard library targets after source properties are available.
+block()
+    file(READ "${CMAKE_CXX_STDLIB_MODULES_JSON}" module_metadata)
+    cmake_path(GET CMAKE_CXX_STDLIB_MODULES_JSON PARENT_PATH module_directory)
+    string(JSON module_count LENGTH "${module_metadata}" modules)
+    if(module_count GREATER 0)
+        math(EXPR last_module "${module_count} - 1")
+        foreach(module_index RANGE 0 ${last_module})
+            string(JSON module_name GET "${module_metadata}" modules ${module_index} logical-name)
+            if(module_name STREQUAL "std" OR module_name STREQUAL "std.compat")
+                string(JSON module_source GET "${module_metadata}" modules ${module_index} source-path)
+                cmake_path(ABSOLUTE_PATH module_source BASE_DIRECTORY "${module_directory}" NORMALIZE)
+                set_property(SOURCE "${module_source}" APPEND PROPERTY
+                    COMPILE_OPTIONS -Wno-reserved-module-identifier)
+            endif()
+        endforeach()
+    endif()
+endblock()

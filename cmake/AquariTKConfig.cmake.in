@@ -1,0 +1,36 @@
+@PACKAGE_INIT@
+
+set(AQR_WITH_VULKAN @AQR_WITH_VULKAN@)
+set(AQR_WITH_SOFTWARE_RENDERER @AQR_WITH_SOFTWARE_RENDERER@)
+set(AQR_WITH_WAYLAND @AQR_WITH_WAYLAND@)
+set(AQR_WITH_X11 @AQR_WITH_X11@)
+set(AQR_WITH_PNG @AQR_WITH_PNG@)
+set(AQR_WITH_JPEG @AQR_WITH_JPEG@)
+set(AQR_WITH_WEBP @AQR_WITH_WEBP@)
+set(AQR_WITH_GIF @AQR_WITH_GIF@)
+set(AQR_WITH_SVG @AQR_WITH_SVG@)
+
+set(AQR_PACKAGE_CONFIG ON)
+get_filename_component(AQR_PLATFORM_DEPENDENCIES "${CMAKE_CURRENT_LIST_DIR}/@AQR_PLATFORM_DEPENDENCIES_NAME@" ABSOLUTE)
+include("${CMAKE_CURRENT_LIST_DIR}/AquariTKFindDependencies.cmake")
+unset(AQR_PACKAGE_CONFIG)
+
+if(@AQR_PACKAGE_WITH_SERVO@ AND NOT TARGET aqr_deps::servo)
+    set(aqr_libdir "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_LIBDIR@")
+    add_library(aqr_deps::servo STATIC IMPORTED)
+    set_target_properties(aqr_deps::servo PROPERTIES
+        IMPORTED_LOCATION "${aqr_libdir}/@AQR_SERVO_ARCHIVE_NAME@"
+        INTERFACE_LINK_DEPENDS "${aqr_libdir}/aqr_servo_link_libs.rsp")
+    if(MSVC)
+        target_link_libraries(aqr_deps::servo INTERFACE "${aqr_libdir}/@AQR_SERVO_RESOURCES_NAME@")
+        target_link_options(aqr_deps::servo INTERFACE "LINKER:@${aqr_libdir}/aqr_servo_link_libs.rsp")
+    else()
+        target_link_libraries(aqr_deps::servo INTERFACE "-Wl,@\"${aqr_libdir}/aqr_servo_link_libs.rsp\"")
+    endif()
+    unset(aqr_libdir)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/AquariTKTargets.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/AquariTKAddTranslations.cmake")
+
+check_required_components(AquariTK)

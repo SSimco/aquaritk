@@ -1,0 +1,271 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the AquariTK package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AquariTK\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/controls/color_picker.cppm:189
+msgctxt "color_saturation"
+msgid "Saturation"
+msgstr ""
+
+#: src/controls/color_picker.cppm:190
+msgctxt "color_brightness"
+msgid "Brightness"
+msgstr ""
+
+#: src/controls/color_picker.cppm:293
+msgctxt "color_hue"
+msgid "Hue"
+msgstr ""
+
+#: src/controls/color_picker.cppm:293
+msgctxt "color_opacity"
+msgid "Opacity"
+msgstr ""
+
+#: src/controls/color_picker.cppm:453
+msgctxt "color_palette"
+msgid "Color palette"
+msgstr ""
+
+#: src/controls/color_picker.cppm:897
+msgctxt "pick_color_description"
+msgid "Pick a color from the screen"
+msgstr ""
+
+#: src/controls/color_picker.cppm:917
+msgctxt "pick_color_button"
+msgid "Pick"
+msgstr ""
+
+#: src/controls/color_picker.cppm:941
+msgctxt "color_hex"
+msgid "Hex color"
+msgstr ""
+
+#: src/controls/color_picker.cppm:975
+msgctxt "color_red"
+msgid "Red"
+msgstr ""
+
+#: src/controls/color_picker.cppm:975
+msgctxt "color_green"
+msgid "Green"
+msgstr ""
+
+#: src/controls/color_picker.cppm:975
+msgctxt "color_blue"
+msgid "Blue"
+msgstr ""
+
+#: src/controls/color_picker.cppm:975
+msgctxt "color_alpha"
+msgid "Alpha"
+msgstr ""
+
+#: src/controls/date_picker.cppm:131
+msgctxt "previous_month"
+msgid "Previous month"
+msgstr ""
+
+#: src/controls/date_picker.cppm:132
+msgctxt "next_month"
+msgid "Next month"
+msgstr ""
+
+#: src/controls/dock.cppm:758 src/controls/tabs.cppm:244
+msgctxt "close_tab"
+msgid "Close"
+msgstr ""
+
+#: src/controls/dock.cppm:887
+msgctxt "dock_float"
+msgid "Float panel"
+msgstr ""
+
+#: src/controls/dock.cppm:1006
+msgctxt "dock_redock"
+msgid "Dock panel"
+msgstr ""
+
+#: src/controls/time_picker.cppm:106
+msgctxt "time_hours"
+msgid "Hours"
+msgstr ""
+
+#: src/controls/time_picker.cppm:106
+msgctxt "time_minutes"
+msgid "Minutes"
+msgstr ""
+
+#: src/controls/time_picker.cppm:106
+msgctxt "time_period"
+msgid "AM or PM"
+msgstr ""
+
+#: src/gui/shortcut.cppm:34
+msgctxt "shortcut.backspace"
+msgid "Backspace"
+msgstr ""
+
+#: src/gui/shortcut.cppm:36
+msgctxt "shortcut.del"
+msgid "Delete"
+msgstr ""
+
+#: src/gui/shortcut.cppm:38
+msgctxt "shortcut.enter"
+msgid "Enter"
+msgstr ""
+
+#: src/gui/shortcut.cppm:40
+msgctxt "shortcut.escape"
+msgid "Escape"
+msgstr ""
+
+#: src/gui/shortcut.cppm:42
+msgctxt "shortcut.tab"
+msgid "Tab"
+msgstr ""
+
+#: src/gui/shortcut.cppm:44
+msgctxt "shortcut.space"
+msgid "Space"
+msgstr ""
+
+#: src/gui/shortcut.cppm:46
+msgctxt "shortcut.left"
+msgid "Left"
+msgstr ""
+
+#: src/gui/shortcut.cppm:48
+msgctxt "shortcut.right"
+msgid "Right"
+msgstr ""
+
+#: src/gui/shortcut.cppm:50
+msgctxt "shortcut.up"
+msgid "Up"
+msgstr ""
+
+#: src/gui/shortcut.cppm:52
+msgctxt "shortcut.down"
+msgid "Down"
+msgstr ""
+
+#: src/gui/shortcut.cppm:54
+msgctxt "shortcut.home"
+msgid "Home"
+msgstr ""
+
+#: src/gui/shortcut.cppm:56
+msgctxt "shortcut.end"
+msgid "End"
+msgstr ""
+
+#: src/gui/shortcut.cppm:58
+msgctxt "shortcut.page_up"
+msgid "Page Up"
+msgstr ""
+
+#: src/gui/shortcut.cppm:60
+msgctxt "shortcut.page_down"
+msgid "Page Down"
+msgstr ""
+
+#: src/gui/shortcut.cppm:62
+msgctxt "shortcut.insert"
+msgid "Insert"
+msgstr ""
+
+#: src/gui/shortcut.cppm:64
+msgctxt "shortcut.menu"
+msgid "Menu"
+msgstr ""
+
+#: src/gui/shortcut.cppm:66
+msgctxt "shortcut.shift"
+msgid "Shift"
+msgstr ""
+
+#: src/gui/shortcut.cppm:68
+msgctxt "shortcut.control"
+msgid "Ctrl"
+msgstr ""
+
+#: src/gui/shortcut.cppm:70
+msgctxt "shortcut.alt"
+msgid "Alt"
+msgstr ""
+
+#: src/gui/shortcut.cppm:72
+msgctxt "shortcut.super"
+msgid "Super"
+msgstr ""
+
+#: src/gui/shortcut.cppm:74
+msgctxt "shortcut.caps_lock"
+msgid "Caps Lock"
+msgstr ""
+
+#: src/gui/shortcut.cppm:76
+msgctxt "shortcut.num_lock"
+msgid "Num Lock"
+msgstr ""
+
+#: src/gui/shortcut.cppm:78
+msgctxt "shortcut.scroll_lock"
+msgid "Scroll Lock"
+msgstr ""
+
+#: src/gui/shortcut.cppm:80
+msgctxt "shortcut.print_screen"
+msgid "Print Screen"
+msgstr ""
+
+#: src/gui/shortcut.cppm:82
+msgctxt "shortcut.pause"
+msgid "Pause"
+msgstr ""
+
+#: src/widgets/label.cppm:1973 src/widgets/text_editor.cppm:684
+msgctxt "edit_copy"
+msgid "Copy"
+msgstr ""
+
+#: src/widgets/text_editor.cppm:680
+msgctxt "edit_cut"
+msgid "Cut"
+msgstr ""
+
+#: src/widgets/text_editor.cppm:688
+msgctxt "edit_paste"
+msgid "Paste"
+msgstr ""
+
+#: src/widgets/title_bar.cppm:106
+msgctxt "window_minimize"
+msgid "Minimize"
+msgstr ""
+
+#: src/widgets/title_bar.cppm:108
+msgctxt "window_restore"
+msgid "Restore"
+msgstr ""
+
+#: src/widgets/title_bar.cppm:108
+msgctxt "window_maximize"
+msgid "Maximize"
+msgstr ""
+
+#: src/widgets/title_bar.cppm:110
+msgctxt "window_close"
+msgid "Close"
+msgstr ""

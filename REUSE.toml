@@ -1,0 +1,34 @@
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 AquariTK contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["examples/localization/localization.pot", "translations/aqr/aqr.pot"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 AquariTK contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "THIRD_PARTY_NOTICES.md"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 AquariTK contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "docs/overrides/partials/actions.html"
+SPDX-FileCopyrightText = ["2026 AquariTK contributors", "2025-2026 Zensical and contributors"]
+SPDX-License-Identifier = "Apache-2.0 AND MIT"
+
+[[annotations]]
+path = ["src/core/locale_data.cppm", "src/text/sentence_break.cpp"]
+SPDX-FileCopyrightText = ["2026 AquariTK contributors", "1991-2026 Unicode, Inc."]
+SPDX-License-Identifier = "Apache-2.0 AND Unicode-3.0"
+
+[[annotations]]
+path = "src/platform/unix/wayland/protocols/wlr-layer-shell-unstable-v1.xml"
+SPDX-FileCopyrightText = "2017 Drew DeVault"
+SPDX-License-Identifier = "HPND-sell-variant"
