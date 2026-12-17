@@ -28,6 +28,9 @@ other [examples](examples/) show one feature each:
 
 ## Documentation
 
+Read the documentation at [ssimco.github.io/aquaritk](https://ssimco.github.io/aquaritk/), or
+browse its pages in this repository:
+
 - [Tutorial](docs/pages/tutorial/index.md)
 - [How-to guides](docs/pages/how-to/index.md), including
   [Use AquariTK in a CMake project](docs/pages/how-to/use-in-cmake-project.md)

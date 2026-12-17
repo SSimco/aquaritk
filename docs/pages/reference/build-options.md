@@ -49,6 +49,7 @@ Turning a format off removes its library dependency. Images in that format then 
 | `AQR_BUILD_TESTS` | `ON` | Build the test suite. Needs Catch2 3. |
 | `AQR_INSTALL` | `ON` when AquariTK is the top-level project | Generate install rules and the `AquariTK` CMake package. |
 | `AQR_DOCS_REPOSITORY_URL` | empty | Repository URL for the documentation site's edit buttons. |
+| `AQR_DOCS_SITE_URL` | empty | URL the documentation site is published at, ending in `/`. The 404 page, the sitemap and canonical links need it when the site is served from a sub-path. |
 | `AQR_WARNINGS` | `OFF` | Compile AquariTK's own code, tests and examples with extra warnings: `/W4` with MSVC, `-Wall -Wextra` with GCC and Clang. |
 | `AQR_WARNINGS_AS_ERRORS` | `OFF` | Treat warnings in AquariTK's own code, tests and examples as errors. |
 
