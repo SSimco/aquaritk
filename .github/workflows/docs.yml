@@ -1,0 +1,76 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ssimco/aquaritk-ci:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    env:
+      PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - id: pages
+        if: env.PUBLISH == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build -G Ninja
+          -DAQR_BUILD_TESTS=OFF
+          -DAQR_BUILD_EXAMPLES=OFF
+          -DAQR_DOCS_REPOSITORY_URL=${{ github.server_url }}/${{ github.repository }}
+          -DAQR_DOCS_SITE_URL=${{ steps.pages.outputs.base_url && format('{0}/', steps.pages.outputs.base_url) || '' }}
+
+      - name: Build the site
+        run: cmake --build build --target aqr_site
+
+      - if: env.PUBLISH == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/docs/zensical/site
+
+      - if: env.PUBLISH != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-site
+          path: build/docs/zensical/site
+          retention-days: 7
+
+  deploy:
+    name: Publish
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

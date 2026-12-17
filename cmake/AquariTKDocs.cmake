@@ -36,6 +36,7 @@ if(NOT AQR_ZENSICAL)
 endif()
 
 set(AQR_DOCS_REPOSITORY_URL "" CACHE STRING "GitHub URL of the repository, for the site's edit buttons")
+set(AQR_DOCS_SITE_URL "" CACHE STRING "URL the site is published at, for its 404 page, sitemap and canonical links")
 
 set(site_source "${CMAKE_BINARY_DIR}/docs/zensical")
 add_custom_target(aqr_site
@@ -44,7 +45,7 @@ add_custom_target(aqr_site
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_BINARY_DIR}/docs/api" "${site_source}/pages/api"
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${PROJECT_SOURCE_DIR}/docs/overrides" "${site_source}/overrides"
     COMMAND "${CMAKE_COMMAND}" -DTEMPLATE=${PROJECT_SOURCE_DIR}/docs/zensical.toml -DNAVIGATION=${CMAKE_BINARY_DIR}/docs/api-navigation.toml
-        -DREPOSITORY=${AQR_DOCS_REPOSITORY_URL} -DSOURCE_DIR=${PROJECT_SOURCE_DIR}
+        -DREPOSITORY=${AQR_DOCS_REPOSITORY_URL} -DSITE_URL=${AQR_DOCS_SITE_URL} -DSOURCE_DIR=${PROJECT_SOURCE_DIR}
         -DOUTPUT=${site_source}/zensical.toml -P "${PROJECT_SOURCE_DIR}/cmake/AquariTKSiteConfig.cmake"
     COMMAND "${AQR_ZENSICAL}" build --clean --strict --config-file "${site_source}/zensical.toml"
     WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/docs"

@@ -3,7 +3,7 @@ site_name = "AquariTK"
 site_description = "A retained-mode GUI library for C++23."
 docs_dir = "pages"
 site_dir = "site"
-@AQR_REPOSITORY_SETTINGS@
+@AQR_SITE_SETTINGS@
 nav = [
   "index.md",
   { "Tutorial" = [

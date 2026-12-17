@@ -206,31 +206,3 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           scripts/format.sh
           git diff --exit-code
-
-  docs:
-    name: Documentation
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/ssimco/aquaritk-ci:latest
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          submodules: recursive
-
-      - name: Configure
-        run: >-
-          cmake -S . -B build -G Ninja
-          -DAQR_BUILD_TESTS=OFF
-          -DAQR_BUILD_EXAMPLES=OFF
-          -DAQR_DOCS_REPOSITORY_URL=${{ github.server_url }}/${{ github.repository }}
-
-      - name: Build the site
-        run: cmake --build build --target aqr_site
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: docs-site
-          path: build/docs/zensical/site
