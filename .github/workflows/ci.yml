@@ -30,11 +30,9 @@ jobs:
           - compiler: clang
             cc: clang
             cxx: clang++
-            jobs: 4
           - compiler: clang-libcxx
             cc: clang
             cxx: clang++
-            jobs: 4
             flags: >-
               -DCMAKE_CXX_FLAGS=-stdlib=libc++
               -DCMAKE_EXE_LINKER_FLAGS=-stdlib=libc++
@@ -43,7 +41,6 @@ jobs:
           - compiler: gcc
             cc: gcc
             cxx: g++
-            jobs: 2
     steps:
       - uses: actions/checkout@v5
         with:
@@ -60,7 +57,7 @@ jobs:
           ${{ matrix.flags }}
 
       - name: Build
-        run: cmake --build build --parallel ${{ matrix.jobs }}
+        run: cmake --build build --parallel 4
 
       - name: Test
         run: .github/ci/with-sway.sh ctest --test-dir build --output-on-failure --parallel 4
@@ -68,9 +65,6 @@ jobs:
   windows:
     name: Windows (MSVC)
     runs-on: windows-latest
-    env:
-      AQR_VCPKG_ROOT: ${{ github.workspace }}\..\vcpkg
-      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\..\vcpkg-cache
     steps:
       - uses: actions/checkout@v5
         with:
@@ -82,13 +76,17 @@ jobs:
 
       - name: Set up vcpkg
         run: |
+          $env:AQR_VCPKG_ROOT = "$env:RUNNER_TEMP\vcpkg"
+          $env:VCPKG_DEFAULT_BINARY_CACHE = "$env:RUNNER_TEMP\vcpkg-cache"
+          "AQR_VCPKG_ROOT=$env:AQR_VCPKG_ROOT" >> $env:GITHUB_ENV
+          "VCPKG_DEFAULT_BINARY_CACHE=$env:VCPKG_DEFAULT_BINARY_CACHE" >> $env:GITHUB_ENV
           git clone https://github.com/microsoft/vcpkg $env:AQR_VCPKG_ROOT
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           & "$env:AQR_VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE
 
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
           key: vcpkg-msvc-${{ hashFiles('cmake/windows/vcpkg.json') }}-${{ github.run_id }}
@@ -107,6 +105,12 @@ jobs:
           -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
           -DAQR_WARNINGS=ON
           -DAQR_WARNINGS_AS_ERRORS=ON
+
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-msvc-${{ hashFiles('cmake/windows/vcpkg.json') }}-${{ github.run_id }}
 
       - name: Build
         run: cmake --build build
@@ -136,7 +140,7 @@ jobs:
           "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: /opt/vcpkg-cache
           key: vcpkg-mingw-${{ hashFiles('cmake/windows/vcpkg.json') }}-${{ github.run_id }}
@@ -149,6 +153,12 @@ jobs:
           cmake --preset mingw-release -B build
           -DAQR_WARNINGS=ON
           -DAQR_WARNINGS_AS_ERRORS=ON
+
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: /opt/vcpkg-cache
+          key: vcpkg-mingw-${{ hashFiles('cmake/windows/vcpkg.json') }}-${{ github.run_id }}
 
       - name: Build
         run: cmake --build build --parallel 4
