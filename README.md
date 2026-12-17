@@ -1,5 +1,8 @@
 # AquariTK
 
+[![CI](https://github.com/SSimco/aquaritk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SSimco/aquaritk/actions/workflows/ci.yml)
+[![Docs](https://github.com/SSimco/aquaritk/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/SSimco/aquaritk/actions/workflows/docs.yml)
+
 AquariTK is a retained-mode GUI toolkit for C++23 desktop applications, built with C++ modules.
 Compose windows from widgets, and use signals to update the interface as your application's state
 changes. It runs on Wayland, X11 and Windows, with Vulkan or software rendering.
