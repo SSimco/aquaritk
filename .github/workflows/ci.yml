@@ -69,7 +69,7 @@ jobs:
     name: Windows (MSVC)
     runs-on: windows-latest
     env:
-      VCPKG_ROOT: ${{ github.workspace }}\..\vcpkg
+      AQR_VCPKG_ROOT: ${{ github.workspace }}\..\vcpkg
       VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\..\vcpkg-cache
     steps:
       - uses: actions/checkout@v5
@@ -82,8 +82,10 @@ jobs:
 
       - name: Set up vcpkg
         run: |
-          git clone https://github.com/microsoft/vcpkg $env:VCPKG_ROOT
-          & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
+          git clone https://github.com/microsoft/vcpkg $env:AQR_VCPKG_ROOT
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$env:AQR_VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE
 
       - uses: actions/cache@v4
@@ -100,7 +102,7 @@ jobs:
           -DCMAKE_BUILD_TYPE=Debug
           -DCMAKE_C_COMPILER=cl
           -DCMAKE_CXX_COMPILER=cl
-          "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+          "-DCMAKE_TOOLCHAIN_FILE=$env:AQR_VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
           "-DVCPKG_MANIFEST_DIR=$PWD/cmake/windows"
           -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
           -DAQR_WARNINGS=ON
