@@ -1,7 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 
 #define WIN32_LEAN_AND_MEAN
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 
 #include <ole2.h>
@@ -411,7 +413,7 @@ TEST_CASE("uia.patterns", "[display]") {
     backend.update(std::move(pruned));
     VARIANT name;
     VariantInit(&name);
-    CHECK(removed->GetPropertyValue(UIA_NamePropertyId, &name) == UIA_E_ELEMENTNOTAVAILABLE);
+    CHECK(removed->GetPropertyValue(UIA_NamePropertyId, &name) == static_cast<HRESULT>(UIA_E_ELEMENTNOTAVAILABLE));
     backend.detach_window(ids.window);
 }
 

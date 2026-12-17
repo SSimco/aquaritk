@@ -148,7 +148,9 @@ using dmabuf_key = std::tuple<const void*, std::uint64_t, std::uint64_t>;
 
 constexpr std::uint64_t dmabuf_idle_frames = 16;
 
+#if defined(__linux__)
 constexpr std::array dmabuf_fourccs = {drm_argb8888, drm_xrgb8888, drm_abgr8888, drm_xbgr8888};
+#endif
 
 void image_barrier(const vk::raii::CommandBuffer& commands, vk::Image image, vk::ImageLayout from, vk::ImageLayout to, vk::PipelineStageFlags2 source_stage, vk::AccessFlags2 source_access, vk::PipelineStageFlags2 target_stage, vk::AccessFlags2 target_access, const vk::ImageSubresourceRange& range = color_range) {
     const vk::ImageMemoryBarrier2 barrier = {

@@ -3,6 +3,13 @@ module;
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #define UNICODE
+
+#ifdef __MINGW32__
+// mingw-w64's windows.foundation.h specializes both IReference<BYTE> and IReference<boolean>,
+// which are the same type, unsigned char. Skip the second; nothing here uses it.
+#define ____FIReference_1_boolean_INTERFACE_DEFINED__
+#endif
+
 #include <windows.h>
 
 #include <appmodel.h>
@@ -747,7 +754,7 @@ private:
     std::atomic<ULONG> references_ = 1;
 };
 
-struct activator : activation_object<activator, INotificationActivationCallback> {
+struct activator final : activation_object<activator, INotificationActivationCallback> {
     explicit activator(const std::shared_ptr<activation_queue>& queue) noexcept : queue_(queue) {}
 
     HRESULT STDMETHODCALLTYPE Activate(LPCWSTR app, LPCWSTR arguments, const NOTIFICATION_USER_INPUT_DATA*, ULONG) noexcept override {
@@ -788,7 +795,7 @@ private:
     std::shared_ptr<activation_queue> queue_;
 };
 
-struct activator_factory : activation_object<activator_factory, IClassFactory> {
+struct activator_factory final : activation_object<activator_factory, IClassFactory> {
     explicit activator_factory(const std::shared_ptr<activation_queue>& queue) noexcept : queue_(queue) {}
 
     HRESULT STDMETHODCALLTYPE CreateInstance(IUnknown* outer, REFIID id, void** object) noexcept override {

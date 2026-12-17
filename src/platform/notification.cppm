@@ -84,8 +84,8 @@ public:
 
 struct notification_connection_options {
     // Desktop entries are identified here without the .desktop suffix.
-    std::string app_id;
-    std::string bus_address;
+    std::string app_id{};
+    std::string bus_address{};
     bool portal = false;
 };
 

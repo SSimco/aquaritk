@@ -96,7 +96,7 @@ public:
     explicit dialog_events(std::shared_ptr<dialog_state> state) : state_(std::move(state)) {}
     dialog_events(const dialog_events&) = delete;
     dialog_events& operator=(const dialog_events&) = delete;
-    virtual ~dialog_events() = default;
+    ~dialog_events() = default;
 
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID id, void** object) override {
         if (id == __uuidof(IUnknown) || id == __uuidof(IFileDialogEvents)) {

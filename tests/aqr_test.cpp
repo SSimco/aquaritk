@@ -576,7 +576,12 @@ TEST_CASE("aqr.accessible_popups", "[display]") {
     fake->ask(button, a11y::action::click);
     CHECK(runner.wait().has_value());
 
-    if (!update_until(runner, display, [&] { return fake->find(a11y::role::menu, "") != 0; })) {
+    const auto menu_shown = update_until(runner, display, [&] { return fake->find(a11y::role::menu, "") != 0; });
+    update_until(runner, display, [&] {
+        return fake->find(a11y::role::menu, "") == 0 || fake->tree.focus() == fake->find(a11y::role::menu_item, "New");
+    });
+
+    if (!menu_shown || fake->find(a11y::role::menu, "") == 0) {
         std::println("Skipping accessible popup checks: the compositor didn't keep the popup");
         created->reset();
         return;
@@ -585,7 +590,7 @@ TEST_CASE("aqr.accessible_popups", "[display]") {
     const auto menu = fake->find(a11y::role::menu, "");
     CHECK(fake->tree.parent(menu) == button);
     CHECK(fake->tree.has_state(button, a11y::state::expanded));
-    CHECK(update_until(runner, display, [&] { return fake->tree.focus() == fake->find(a11y::role::menu_item, "New"); }));
+    CHECK(fake->tree.focus() == fake->find(a11y::role::menu_item, "New"));
 
     fake->ask(fake->find(a11y::role::menu_item, "Quit"), a11y::action::click);
     CHECK(runner.wait().has_value());

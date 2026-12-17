@@ -32,23 +32,6 @@ std::optional<DWORD> read_dword(const wchar_t* key, const wchar_t* name) {
     return value;
 }
 
-std::optional<std::wstring> read_string(const wchar_t* key, const wchar_t* name) {
-    DWORD size = 0;
-
-    if (RegGetValueW(HKEY_CURRENT_USER, key, name, RRF_RT_REG_SZ, nullptr, nullptr, &size) != ERROR_SUCCESS || size == 0) {
-        return std::nullopt;
-    }
-
-    std::wstring value(size / sizeof(wchar_t), L'\0');
-
-    if (RegGetValueW(HKEY_CURRENT_USER, key, name, RRF_RT_REG_SZ, nullptr, value.data(), &size) != ERROR_SUCCESS) {
-        return std::nullopt;
-    }
-
-    value.resize(value.find(L'\0'));
-    return value;
-}
-
 std::string narrow(std::wstring_view text) {
     if (text.empty()) {
         return {};

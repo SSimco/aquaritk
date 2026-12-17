@@ -632,7 +632,7 @@ private:
             const std::pair range{context_offset + *first, context_offset + *last};
             const std::pair selection{context_offset + *low, context_offset + *high};
             const auto selected = selection_.style.ase == TS_AE_START ? std::pair{selection.second, selection.first} : selection;
-            next->event.edit = text_input_event::document_edit{.range = range, .selection = selected};
+            next->event.edit = text_input_event::document_edit{.range = range, .text = {}, .selection = selected};
         }
 
         auto& tail = last_ ? last_->next : pending_;

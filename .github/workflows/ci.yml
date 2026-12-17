@@ -1,0 +1,234 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ssimco/aquaritk-ci:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: clang
+            cc: clang
+            cxx: clang++
+            jobs: 4
+          - compiler: clang-libcxx
+            cc: clang
+            cxx: clang++
+            jobs: 4
+            flags: >-
+              -DCMAKE_CXX_FLAGS=-stdlib=libc++
+              -DCMAKE_EXE_LINKER_FLAGS=-stdlib=libc++
+              -DCMAKE_SHARED_LINKER_FLAGS=-stdlib=libc++
+              -DCatch2_DIR=/opt/catch2-libcxx/lib/cmake/Catch2
+          - compiler: gcc
+            cc: gcc
+            cxx: g++
+            jobs: 2
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_C_COMPILER=${{ matrix.cc }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DAQR_WARNINGS=ON
+          -DAQR_WARNINGS_AS_ERRORS=ON
+          ${{ matrix.flags }}
+
+      - name: Build
+        run: cmake --build build --parallel ${{ matrix.jobs }}
+
+      - name: Test
+        run: .github/ci/with-sway.sh ctest --test-dir build --output-on-failure --parallel 4
+
+  windows:
+    name: Windows (MSVC)
+    runs-on: windows-latest
+    env:
+      VCPKG_ROOT: ${{ github.workspace }}\..\vcpkg
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\..\vcpkg-cache
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - uses: lukka/get-cmake@latest
+
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Set up vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg $env:VCPKG_ROOT
+          & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
+          New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-msvc-${{ hashFiles('cmake/windows/vcpkg.json') }}-${{ github.run_id }}
+          restore-keys: |
+            vcpkg-msvc-${{ hashFiles('cmake/windows/vcpkg.json') }}-
+            vcpkg-msvc-
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_C_COMPILER=cl
+          -DCMAKE_CXX_COMPILER=cl
+          "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+          "-DVCPKG_MANIFEST_DIR=$PWD/cmake/windows"
+          -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
+          -DAQR_WARNINGS=ON
+          -DAQR_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  mingw:
+    name: MinGW (cross build)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ssimco/aquaritk-ci:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    env:
+      VCPKG_ROOT: /opt/vcpkg
+      VCPKG_DEFAULT_BINARY_CACHE: /opt/vcpkg-cache
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Set up vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg "$VCPKG_ROOT"
+          "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+
+      - uses: actions/cache@v4
+        with:
+          path: /opt/vcpkg-cache
+          key: vcpkg-mingw-${{ hashFiles('cmake/windows/vcpkg.json') }}-${{ github.run_id }}
+          restore-keys: |
+            vcpkg-mingw-${{ hashFiles('cmake/windows/vcpkg.json') }}-
+            vcpkg-mingw-
+
+      - name: Configure
+        run: >-
+          cmake --preset mingw-release -B build
+          -DAQR_WARNINGS=ON
+          -DAQR_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build --parallel 4
+
+      # The tests run on Windows in the next job, with the MinGW runtime next to them.
+      - name: Collect the tests
+        run: |
+          mkdir tests-bin
+          cp build/tests/aqr_tests.exe tests-bin/
+          cp /usr/x86_64-w64-mingw32/bin/{libstdc++-6,libgcc_s_seh-1,libwinpthread-1}.dll tests-bin/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mingw-tests
+          path: tests-bin
+          retention-days: 3
+
+  mingw-tests:
+    name: MinGW (tests on Windows)
+    needs: mingw
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: mingw-tests
+          path: tests-bin
+
+      # CTest can't use a build tree from the Linux container, so this runs the test program
+      # directly, as CTest would: once as a whole, and the graphics tests again with the
+      # software renderer.
+      - name: Test
+        working-directory: tests/data
+        run: |
+          ../../tests-bin/aqr_tests.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:AQR_TEST_RENDERER = "software"
+          ../../tests-bin/aqr_tests.exe "[gfx]~[vulkan]~[presentation],gfx.popup"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ssimco/aquaritk-ci:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check formatting
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          scripts/format.sh
+          git diff --exit-code
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ssimco/aquaritk-ci:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build -G Ninja
+          -DAQR_BUILD_TESTS=OFF
+          -DAQR_BUILD_EXAMPLES=OFF
+          -DAQR_DOCS_REPOSITORY_URL=${{ github.server_url }}/${{ github.repository }}
+
+      - name: Build the site
+        run: cmake --build build --target aqr_site
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-site
+          path: build/docs/zensical/site

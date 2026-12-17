@@ -2153,7 +2153,7 @@ public:
         }
     }
 
-    virtual ~drag_source() {
+    ~drag_source() {
         while (shell_formats_) {
             auto current = std::move(shell_formats_);
             shell_formats_ = std::move(current->next);
@@ -2237,7 +2237,7 @@ public:
         std::unique_ptr<stored_format> added;
 
         if (!position || position->id != format->cfFormat) {
-            added.reset(new (std::nothrow) stored_format{.id = format->cfFormat});
+            added.reset(new (std::nothrow) stored_format{.id = format->cfFormat, .medium = {}, .next = nullptr});
 
             if (!added) {
                 return E_OUTOFMEMORY;
@@ -2339,7 +2339,12 @@ public:
         const int width = drag_.icon_width;
         const int height = drag_.icon_height;
         BITMAPINFO info{};
-        info.bmiHeader = {.biSize = sizeof(BITMAPINFOHEADER), .biWidth = width, .biHeight = -height, .biPlanes = 1, .biBitCount = 32};
+        info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+        info.bmiHeader.biWidth = width;
+        info.bmiHeader.biHeight = -height;
+        info.bmiHeader.biPlanes = 1;
+        info.bmiHeader.biBitCount = 32;
+        info.bmiHeader.biCompression = BI_RGB;
         void* pixels = nullptr;
         const HBITMAP bitmap = CreateDIBSection(nullptr, &info, DIB_RGB_COLORS, &pixels, nullptr, 0);
 
@@ -2499,7 +2504,7 @@ public:
     explicit drop_target(win32_window* target) : window(target) {}
     drop_target(const drop_target&) = delete;
     drop_target& operator=(const drop_target&) = delete;
-    virtual ~drop_target() = default;
+    ~drop_target() = default;
 
     win32_window* window;
 
@@ -2745,7 +2750,7 @@ public:
     explicit touchpad_gestures(win32_window& window) : window_(&window) {}
     touchpad_gestures(const touchpad_gestures&) = delete;
     touchpad_gestures& operator=(const touchpad_gestures&) = delete;
-    virtual ~touchpad_gestures() = default;
+    ~touchpad_gestures() = default;
 
     static touchpad_gestures* create(win32_window& window);
     void destroy();

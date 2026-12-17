@@ -380,7 +380,7 @@ public:
     node_provider(std::shared_ptr<bridge_link> link, a11y::node_id id) : link_(std::move(link)), id_(id) {}
     node_provider(const node_provider&) = delete;
     node_provider& operator=(const node_provider&) = delete;
-    virtual ~node_provider() = default;
+    ~node_provider() = default;
 
     a11y::node_id id() const { return id_; }
 
@@ -789,7 +789,7 @@ public:
         : link_(std::move(link)), id_(id), start_(start), end_(end) {}
     text_range(const text_range&) = delete;
     text_range& operator=(const text_range&) = delete;
-    virtual ~text_range() = default;
+    ~text_range() = default;
 
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID interface_id, void** object) override {
         if (!object) {
@@ -1070,7 +1070,7 @@ public:
     text_provider(std::shared_ptr<bridge_link> link, a11y::node_id id) : link_(std::move(link)), id_(id) {}
     text_provider(const text_provider&) = delete;
     text_provider& operator=(const text_provider&) = delete;
-    virtual ~text_provider() = default;
+    ~text_provider() = default;
 
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID interface_id, void** object) override {
         if (!object) {

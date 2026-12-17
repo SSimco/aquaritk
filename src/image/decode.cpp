@@ -251,33 +251,33 @@ std::expected<image_format, std::string> detect_format(std::span<const std::byte
     if (starts_with(bytes, {0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'})) {
         if constexpr (AQR_WITH_PNG) {
             return image_format::png;
+        } else {
+            return std::unexpected("AquariTK was built without PNG support");
         }
-
-        return std::unexpected("AquariTK was built without PNG support");
     }
 
     if (starts_with(bytes, {0xff, 0xd8, 0xff})) {
         if constexpr (AQR_WITH_JPEG) {
             return image_format::jpeg;
+        } else {
+            return std::unexpected("AquariTK was built without JPEG support");
         }
-
-        return std::unexpected("AquariTK was built without JPEG support");
     }
 
     if (starts_with(bytes, {'R', 'I', 'F', 'F'}) && bytes.size() >= 12 && starts_with(bytes.subspan(8), {'W', 'E', 'B', 'P'})) {
         if constexpr (AQR_WITH_WEBP) {
             return image_format::webp;
+        } else {
+            return std::unexpected("AquariTK was built without WebP support");
         }
-
-        return std::unexpected("AquariTK was built without WebP support");
     }
 
     if (starts_with(bytes, {'G', 'I', 'F', '8', '7', 'a'}) || starts_with(bytes, {'G', 'I', 'F', '8', '9', 'a'})) {
         if constexpr (AQR_WITH_GIF) {
             return image_format::gif;
+        } else {
+            return std::unexpected("AquariTK was built without GIF support");
         }
-
-        return std::unexpected("AquariTK was built without GIF support");
     }
 
     return std::unexpected("The image isn't a PNG, JPEG, WebP or GIF file");
@@ -422,9 +422,9 @@ std::expected<std::vector<std::byte>, std::string> encode_png(const image& sourc
 
     if constexpr (AQR_WITH_PNG) {
         return detail::write_png(source);
+    } else {
+        return std::unexpected("AquariTK was built without PNG support");
     }
-
-    return std::unexpected("AquariTK was built without PNG support");
 }
 
 std::expected<image, std::string> load_image(const std::filesystem::path& path, const decode_options& options) {

@@ -37,6 +37,10 @@ file(GLOB gallery_sources CONFIGURE_DEPENDS gallery/*.cpp)
 aqr_add_example(gallery ${gallery_sources})
 target_link_libraries(gallery PRIVATE aqr::aqr aqr::inspect)
 
+if(MSVC)
+    target_compile_options(gallery PRIVATE /bigobj)
+endif()
+
 if(AQR_WITH_SERVO)
     aqr_add_example(servo_web_view servo_web_view.cpp)
     target_link_libraries(servo_web_view PRIVATE aqr::aqr aqr::web_servo)

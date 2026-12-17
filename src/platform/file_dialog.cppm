@@ -132,13 +132,13 @@ export enum class file_dialog_kind {
 
 export struct file_dialog_options {
     file_dialog_kind kind = file_dialog_kind::open_file;
-    std::string title;
-    std::string accept_label;
-    std::vector<file_filter> filters;
-    std::filesystem::path folder;
-    std::string name;
-    std::filesystem::path file;
-    std::vector<file_choice> choices;
+    std::string title{};
+    std::string accept_label{};
+    std::vector<file_filter> filters{};
+    std::filesystem::path folder{};
+    std::string name{};
+    std::filesystem::path file{};
+    std::vector<file_choice> choices{};
     bool multiple = false;
     bool modal = true;
 };

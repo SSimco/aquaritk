@@ -1,7 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 
 #define WIN32_LEAN_AND_MEAN
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 
 #include <imm.h>
@@ -165,7 +167,12 @@ TEST_CASE("win32.bitmap_clipboard", "[display]") {
     REQUIRE(dib != nullptr);
     auto* header = static_cast<BITMAPINFOHEADER*>(GlobalLock(dib));
     REQUIRE(header != nullptr);
-    *header = {.biSize = sizeof(BITMAPINFOHEADER), .biWidth = 1, .biHeight = 1, .biPlanes = 1, .biBitCount = 32};
+    header->biSize = sizeof(BITMAPINFOHEADER);
+    header->biWidth = 1;
+    header->biHeight = 1;
+    header->biPlanes = 1;
+    header->biBitCount = 32;
+    header->biCompression = BI_RGB;
     GlobalUnlock(dib);
     REQUIRE(OpenClipboard(hwnd) != FALSE);
     EmptyClipboard();
@@ -449,7 +456,7 @@ public:
 
             std::memcpy(output, text_.c_str(), bytes);
             GlobalUnlock(memory);
-            *medium = {.tymed = TYMED_HGLOBAL, .hGlobal = memory};
+            *medium = {.tymed = TYMED_HGLOBAL, .hGlobal = memory, .pUnkForRelease = nullptr};
             return S_OK;
         }
 

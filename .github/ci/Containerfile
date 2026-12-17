@@ -1,0 +1,33 @@
+FROM docker.io/library/archlinux:latest
+
+LABEL org.opencontainers.image.description="Build and test environment for AquariTK's CI"
+
+RUN pacman -Syu --noconfirm --needed \
+        git cmake ninja pkgconf clang llvm gcc python doxygen \
+        freetype2 harfbuzz libunibreak fontconfig ttf-dejavu \
+        libxkbcommon libxkbcommon-x11 systemd-libs \
+        wayland wayland-protocols \
+        libxcb xcb-util-wm xcb-util-cursor xcb-imdkit \
+        vulkan-headers vulkan-icd-loader vulkan-swrast \
+        libpng libjpeg-turbo libwebp giflib \
+        catch2 xorg-server-xvfb dbus sway \
+        libc++ mingw-w64-gcc curl zip unzip \
+    && pacman -Scc --noconfirm \
+    # sway's cap_sys_nice file capability keeps it from starting in a container.
+    && setcap -r /usr/bin/sway
+
+# Arch's Catch2 uses libstdc++, so the libc++ job links one built with libc++, at the same version.
+RUN version=$(pacman -Q catch2 | awk '{print $2}' | cut -d- -f1) \
+    && git clone --quiet --depth 1 --branch "v${version}" https://github.com/catchorg/Catch2 /tmp/catch2 \
+    && cmake -S /tmp/catch2 -B /tmp/catch2/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_FLAGS=-stdlib=libc++ -DCMAKE_EXE_LINKER_FLAGS=-stdlib=libc++ \
+        -DCMAKE_INSTALL_PREFIX=/opt/catch2-libcxx -DBUILD_TESTING=OFF -DCATCH_INSTALL_DOCS=OFF \
+    && cmake --build /tmp/catch2/build \
+    && cmake --install /tmp/catch2/build \
+    && rm -rf /tmp/catch2
+
+COPY docs/requirements.txt /tmp/docs-requirements.txt
+RUN python -m venv /opt/docs \
+    && /opt/docs/bin/pip install --no-cache-dir -r /tmp/docs-requirements.txt \
+    && rm /tmp/docs-requirements.txt
+ENV PATH="/opt/docs/bin:${PATH}"
