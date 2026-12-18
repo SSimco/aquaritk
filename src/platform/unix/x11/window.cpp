@@ -731,7 +731,7 @@ void x11_popup::place(rect anchor, aqr::size size) {
     };
     const aqr::size pixels{static_cast<float>(to_pixels(size.width, scale)), static_cast<float>(to_pixels(size.height, scale))};
     const point center{root_anchor.x + root_anchor.width / 2, root_anchor.y + root_anchor.height / 2};
-    rect bounds{0, 0, static_cast<float>(display->screen->width_in_pixels), static_cast<float>(display->screen->height_in_pixels)};
+    rect bounds{0, 0, static_cast<float>(display->root_width), static_cast<float>(display->root_height)};
 
     for (const auto& monitor : display->monitor_list) {
         const rect area{static_cast<float>(monitor.x), static_cast<float>(monitor.y), static_cast<float>(monitor.width), static_cast<float>(monitor.height)};
@@ -1284,8 +1284,8 @@ void x11_layer_surface::monitors_changed() {
 
 void x11_layer_surface::place() {
     const x11_monitor* shown = chosen_monitor();
-    const auto screen_width = static_cast<int>(display->screen->width_in_pixels);
-    const auto screen_height = static_cast<int>(display->screen->height_in_pixels);
+    const int screen_width = display->root_width;
+    const int screen_height = display->root_height;
     const int area_x = shown ? shown->x : 0;
     const int area_y = shown ? shown->y : 0;
     const int area_width = shown ? shown->width : screen_width;
@@ -1374,8 +1374,8 @@ void x11_layer_surface::apply_strut() {
     // Struts count from the root window's edges, and reserve the margin as compositors do.
     const auto pixels = [this](float value) { return static_cast<std::uint32_t>(std::lround(value * current_scale)); };
     const x11_monitor* shown = chosen_monitor();
-    const auto screen_width = static_cast<std::uint32_t>(display->screen->width_in_pixels);
-    const auto screen_height = static_cast<std::uint32_t>(display->screen->height_in_pixels);
+    const auto screen_width = static_cast<std::uint32_t>(display->root_width);
+    const auto screen_height = static_cast<std::uint32_t>(display->root_height);
     const auto area_x = static_cast<std::uint32_t>(shown ? shown->x : 0);
     const auto area_y = static_cast<std::uint32_t>(shown ? shown->y : 0);
     const auto area_right = shown ? static_cast<std::uint32_t>(shown->x + shown->width) : screen_width;

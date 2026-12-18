@@ -8,6 +8,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include <xcb/randr.h>
 #include <xcb/shape.h>
 #include <xcb/xcb.h>
 
@@ -287,7 +288,9 @@ TEST_CASE("x11.scale_override", "[display][x11]") {
         monitor_name = monitors.front().name;
         CHECK(monitors.front().scale == 2);
         CHECK(monitors.front().pixel_width == 1280);
+        CHECK(monitors.front().pixel_height == 800);
         CHECK(monitors.front().size.width == 640);
+        CHECK(monitors.front().size.height == 400);
         REQUIRE(monitors.front().position);
         CHECK(monitors.front().position->x == 0);
 
@@ -315,6 +318,34 @@ TEST_CASE("x11.scale_override", "[display][x11]") {
     const scoped_environment environment{{"AQR_X11_MONITOR_SCALES", std::format("{}=1.5;broken", monitor_name).c_str()}};
     const auto display = connect_x11(server);
     CHECK(display.monitors().front().scale == 1.5f);
+}
+
+TEST_CASE("x11.fallback_monitor_resize", "[display][x11]") {
+    xvfb_server server({"-dpi", "192"});
+    const auto display = connect_x11(server);
+    xcb_peer peer(server.name());
+    auto* connection = peer.connection;
+
+    std::free(xcb_randr_query_version_reply(connection, xcb_randr_query_version(connection, 1, 5), nullptr));
+    auto* resources = xcb_randr_get_screen_resources_current_reply(connection, xcb_randr_get_screen_resources_current(connection, peer.root), nullptr);
+    REQUIRE(resources);
+    REQUIRE(resources->num_crtcs == 1);
+    const auto crtc = xcb_randr_get_screen_resources_current_crtcs(resources)[0];
+    const auto disable = xcb_randr_set_crtc_config(connection, crtc, XCB_CURRENT_TIME, resources->config_timestamp, 0, 0, XCB_NONE, XCB_RANDR_ROTATION_ROTATE_0, 0, nullptr);
+    std::free(resources);
+    auto* reply = xcb_randr_set_crtc_config_reply(connection, disable, nullptr);
+    REQUIRE(reply);
+    CHECK(reply->status == XCB_RANDR_SET_CONFIG_SUCCESS);
+    std::free(reply);
+
+    const auto resize = xcb_randr_set_screen_size_checked(connection, peer.root, 960, 600, 127, 79);
+    REQUIRE(xcb_request_check(connection, resize) == nullptr);
+    REQUIRE(pump_until(display, [&] { return display.monitors().front().pixel_width == 960; }));
+    const auto monitor = display.monitors().front();
+    CHECK(monitor.pixel_height == 600);
+    CHECK(monitor.physical_size.width == 127);
+    CHECK(monitor.physical_size.height == 79);
+    CHECK(monitor.scale == 2);
 }
 
 TEST_CASE("x11.popups", "[display][x11]") {

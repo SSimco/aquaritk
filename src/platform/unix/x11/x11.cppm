@@ -482,6 +482,9 @@ public:
     std::uint64_t key_serial = 0;
 
     std::vector<x11_monitor> monitor_list;
+    int root_width = 0;
+    int root_height = 0;
+    aqr::size root_physical_size;
     std::function<void()> on_monitors;
     scale_settings scales;
     std::optional<rect> work_area;
@@ -551,7 +554,8 @@ public:
     std::string atom_name(xcb_atom_t value);
     xcb_atom_t intern(std::string_view name);
 
-    void refresh_monitors();
+    void refresh_monitors(bool root_resized = false);
+    void place_layer_surfaces();
     void read_work_area();
     std::vector<rect> monitor_rects() const;
     std::optional<std::size_t> monitor_for(rect area, std::optional<std::size_t> previous) const;

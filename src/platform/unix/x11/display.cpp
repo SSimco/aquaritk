@@ -411,7 +411,20 @@ void x11_display::handle_event(xcb_generic_event_t* event) {
         return;
     }
 
-    if (randr.present && (type == randr.first_event + XCB_RANDR_SCREEN_CHANGE_NOTIFY || type == randr.first_event + XCB_RANDR_NOTIFY)) {
+    if (randr.present && type == randr.first_event + XCB_RANDR_SCREEN_CHANGE_NOTIFY) {
+        const auto& change = *reinterpret_cast<const xcb_randr_screen_change_notify_event_t*>(event);
+        const bool turned = (change.rotation & (XCB_RANDR_ROTATION_ROTATE_90 | XCB_RANDR_ROTATION_ROTATE_270)) != 0;
+        const int width = turned ? change.height : change.width;
+        const int height = turned ? change.width : change.height;
+        const bool resized = width != root_width || height != root_height;
+        root_width = width;
+        root_height = height;
+        root_physical_size = {static_cast<float>(turned ? change.mheight : change.mwidth), static_cast<float>(turned ? change.mwidth : change.mheight)};
+        refresh_monitors(resized);
+        return;
+    }
+
+    if (randr.present && type == randr.first_event + XCB_RANDR_NOTIFY) {
         refresh_monitors();
         return;
     }
@@ -772,6 +785,9 @@ std::expected<std::shared_ptr<display_backend>, std::string> connect_x11(const s
     }
 
     display->root = display->screen->root;
+    display->root_width = display->screen->width_in_pixels;
+    display->root_height = display->screen->height_in_pixels;
+    display->root_physical_size = {static_cast<float>(display->screen->width_in_millimeters), static_cast<float>(display->screen->height_in_millimeters)};
 
     for (xcb_extension_t* extension : {&xcb_xkb_id, &xcb_input_id, &xcb_randr_id, &xcb_xfixes_id, &xcb_shape_id, &xcb_shm_id, &xcb_present_id}) {
         xcb_prefetch_extension_data(connection, extension);

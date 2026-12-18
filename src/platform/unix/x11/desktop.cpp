@@ -164,8 +164,9 @@ void x11_display::read_work_area() {
     });
 }
 
-void x11_display::refresh_monitors() {
+void x11_display::refresh_monitors(bool root_resized) {
     std::vector<x11_monitor> found;
+    std::vector<std::array<int, 4>> areas;
 
     if (randr.present) {
         auto* resources = xcb_randr_get_screen_resources_current_reply(connection, xcb_randr_get_screen_resources_current(connection, root), nullptr);
@@ -206,12 +207,25 @@ void x11_display::refresh_monitors() {
                     continue;
                 }
 
+                const int left = std::max<int>(crtc->x, 0);
+                const int top = std::max<int>(crtc->y, 0);
+                const int right = std::min(crtc->x + crtc->width, root_width);
+                const int bottom = std::min(crtc->y + crtc->height, root_height);
+
+                if (right <= left || bottom <= top) {
+                    std::free(crtc);
+                    continue;
+                }
+
                 x11_monitor monitor;
-                monitor.x = crtc->x;
-                monitor.y = crtc->y;
-                monitor.width = crtc->width;
-                monitor.height = crtc->height;
+                monitor.x = left;
+                monitor.y = top;
+                monitor.width = right - left;
+                monitor.height = bottom - top;
                 monitor.primary = primary && primary->output == outputs[index];
+                const std::array<int, 4> area{crtc->x, crtc->y, crtc->width, crtc->height};
+                const float shown_width = static_cast<float>(monitor.width) / static_cast<float>(crtc->width);
+                const float shown_height = static_cast<float>(monitor.height) / static_cast<float>(crtc->height);
                 const bool turned = (crtc->rotation & (XCB_RANDR_ROTATION_ROTATE_90 | XCB_RANDR_ROTATION_ROTATE_270)) != 0;
                 const auto mode = std::ranges::find(modes, crtc->mode, &xcb_randr_mode_info_t::id);
                 std::free(crtc);
@@ -233,7 +247,7 @@ void x11_display::refresh_monitors() {
                 monitor.info.name = std::string(reinterpret_cast<const char*>(xcb_randr_get_output_info_name(info)), static_cast<std::size_t>(xcb_randr_get_output_info_name_length(info)));
                 const auto wide = static_cast<float>(turned ? info->mm_height : info->mm_width);
                 const auto high = static_cast<float>(turned ? info->mm_width : info->mm_height);
-                monitor.info.physical_size = {wide, high};
+                monitor.info.physical_size = {wide * shown_width, high * shown_height};
 
                 if (edid && edid->format == 8) {
                     const auto names = parse_edid({xcb_randr_get_output_property_data(edid), static_cast<std::size_t>(edid->num_items)});
@@ -245,6 +259,7 @@ void x11_display::refresh_monitors() {
                                                                                                     : monitor.info.make + " " + monitor.info.model;
                 monitor.info.description = product.empty() ? monitor.info.name : std::format("{} ({})", product, monitor.info.name);
                 found.push_back(std::move(monitor));
+                areas.push_back(area);
             }
         }
 
@@ -254,13 +269,14 @@ void x11_display::refresh_monitors() {
 
     if (found.empty()) {
         x11_monitor whole;
-        whole.width = screen->width_in_pixels;
-        whole.height = screen->height_in_pixels;
+        whole.width = root_width;
+        whole.height = root_height;
         whole.primary = true;
         whole.info.name = "screen";
         whole.info.description = "X screen";
-        whole.info.physical_size = {static_cast<float>(screen->width_in_millimeters), static_cast<float>(screen->height_in_millimeters)};
+        whole.info.physical_size = root_physical_size;
         found.push_back(std::move(whole));
+        areas.push_back({0, 0, root_width, root_height});
     }
 
     if (const auto* data = xcb_get_extension_data(connection, &xcb_xinerama_id); data && data->present) {
@@ -270,11 +286,12 @@ void x11_display::refresh_monitors() {
         if (screens) {
             const std::span infos(xcb_xinerama_query_screens_screen_info(screens), static_cast<std::size_t>(xcb_xinerama_query_screens_screen_info_length(screens)));
 
-            for (auto& monitor : found) {
+            for (std::size_t shown = 0; shown < found.size(); ++shown) {
+                const auto& area = areas[shown];
+
                 for (std::size_t index = 0; index < infos.size(); ++index) {
-                    if (infos[index].x_org == monitor.x && infos[index].y_org == monitor.y && infos[index].width == monitor.width &&
-                        infos[index].height == monitor.height) {
-                        monitor.xinerama = static_cast<std::uint32_t>(index);
+                    if (infos[index].x_org == area[0] && infos[index].y_org == area[1] && infos[index].width == area[2] && infos[index].height == area[3]) {
+                        found[shown].xinerama = static_cast<std::uint32_t>(index);
                         break;
                     }
                 }
@@ -301,6 +318,10 @@ void x11_display::refresh_monitors() {
                          });
 
     if (!changed) {
+        if (root_resized) {
+            place_layer_surfaces();
+        }
+
         return;
     }
 
@@ -333,6 +354,10 @@ void x11_display::update_window_scales() {
         }
     }
 
+    place_layer_surfaces();
+}
+
+void x11_display::place_layer_surfaces() {
     std::vector<xcb_window_t> layers;
 
     for (const auto& [id, surface] : surfaces) {
