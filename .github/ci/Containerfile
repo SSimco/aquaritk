@@ -3,7 +3,7 @@ FROM docker.io/library/archlinux:latest
 LABEL org.opencontainers.image.description="Build and test environment for AquariTK's CI"
 
 RUN pacman -Syu --noconfirm --needed \
-        git cmake ninja pkgconf clang llvm gcc python doxygen \
+        git cmake ninja pkgconf clang llvm lld gcc python doxygen \
         freetype2 harfbuzz libunibreak fontconfig ttf-dejavu \
         libxkbcommon libxkbcommon-x11 systemd-libs \
         wayland wayland-protocols \
