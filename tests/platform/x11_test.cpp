@@ -661,6 +661,7 @@ TEST_CASE("x11.software_presentation", "[display][x11]") {
     auto device = aqr::graphics_device::create({.backend = aqr::graphics_backend::software, .software_threads = 1});
     REQUIRE(device.has_value());
     auto window = open_window(display, {.title = "Software", .size = {64, 48}});
+    bool ready = false;
     auto surface = aqr::window_surface::create(*device, window);
     REQUIRE(surface.has_value());
     aqr::canvas frame(device->atlas(), window.scale());
@@ -681,10 +682,10 @@ TEST_CASE("x11.software_presentation", "[display][x11]") {
     xcb_flush(peer.connection);
     REQUIRE(pump_until(display, [&] { return pixel(peer, id, 10, 10) == 0x336699; }));
 
+    surface->on_ready([&] { ready = true; });
     for (int index = 0; index < 4; ++index) {
         frame.clear(aqr::rgb(0x102030 * static_cast<std::uint32_t>(index + 1)));
-        bool ready = false;
-        surface->on_ready([&] { ready = true; });
+        ready = false;
 
         if (surface->present(window, frame) == aqr::presentation_result::deferred) {
             REQUIRE(pump_until(display, [&] { return ready; }));

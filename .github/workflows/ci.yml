@@ -68,6 +68,53 @@ jobs:
       - name: Test
         run: .github/ci/with-sway.sh ctest --test-dir build --output-on-failure --parallel 4
 
+  sanitizers:
+    name: Linux (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ssimco/aquaritk-ci:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ASan + UBSan
+            sanitizer: address,undefined
+            vulkan: "ON"
+            asan_options: detect_leaks=0
+            ubsan_options: print_stacktrace=1:halt_on_error=1
+          - name: TSan
+            sanitizer: thread
+            vulkan: "OFF"
+            tsan_options: halt_on_error=1
+    env:
+      ASAN_OPTIONS: ${{ matrix.asan_options }}
+      UBSAN_OPTIONS: ${{ matrix.ubsan_options }}
+      TSAN_OPTIONS: ${{ matrix.tsan_options }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Configure
+        run: |
+          flags="-O1 -gline-tables-only -fno-omit-frame-pointer -fno-sanitize-recover=all -fsanitize=${{ matrix.sanitizer }}"
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+            -DCMAKE_LINKER_TYPE=LLD \
+            -DCMAKE_C_FLAGS_DEBUG="$flags" -DCMAKE_CXX_FLAGS_DEBUG="$flags" \
+            -DAQR_WITH_VULKAN=${{ matrix.vulkan }} \
+            -DAQR_BUILD_EXAMPLES=OFF -DAQR_BUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build --parallel 4
+
+      - name: Test
+        run: .github/ci/with-sway.sh ctest --test-dir build --output-on-failure --parallel 4
+
   windows:
     name: Windows (MSVC)
     runs-on: windows-latest
